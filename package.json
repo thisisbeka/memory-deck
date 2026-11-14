@@ -1,0 +1,12 @@
+{
+  "name": "memory-deck",
+  "version": "1.0.0",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "author": "Beka (https://github.com/thisisbeka)",
+  "description": "Карточки для интервального повторения с сохранением прогресса и переносом данных."
+}

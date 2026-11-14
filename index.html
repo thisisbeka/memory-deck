@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Memory Deck · Интервальные повторения</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="deck.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header>
+  <strong><i></i>Memory Deck</strong>
+  <div class="line">
+    <button id="export">Экспорт JSON</button>
+    <label class="upload">Импорт<input type="file" id="file" accept=".json,application/json"></label>
+    <button id="new">＋ Карточка</button>
+  </div>
+</header>
+<p id="warning" role="alert"></p>
+<main>
+  <section>
+    <div class="line top">
+      <h1>Повторение</h1>
+      <select id="filter" aria-label="Тема для повторения"></select>
+    </div>
+    <div class="metrics" role="status">
+      <span>К повторению <b id="ready"></b></span>
+      <span>Всего <b id="total"></b></span>
+    </div>
+    <div class="card" id="face">
+      <div class="line"><span id="tag"></span><span id="side"></span></div>
+      <h2 id="question"></h2>
+      <p id="answer" aria-live="polite" hidden></p>
+      <button id="reveal">Показать ответ <kbd>Пробел</kbd></button>
+    </div>
+    <div id="ratings" hidden>
+      <button data-grade="again">Снова<small></small></button>
+      <button data-grade="hard">Трудно<small></small></button>
+      <button data-grade="good">Хорошо<small></small></button>
+      <button data-grade="easy">Легко<small></small></button>
+    </div>
+    <div class="line below">
+      <span id="hint">Ответьте по памяти и откройте обратную сторону.</span>
+      <button id="undo" disabled>Отменить оценку</button>
+    </div>
+  </section>
+  <aside>
+    <div class="line"><h2>Моя колода</h2><span id="number"></span></div>
+    <input type="search" id="search" placeholder="Найти вопрос или ответ" aria-label="Поиск по колоде">
+    <div id="library"></div>
+    <div class="line bottom">
+      <button id="reset">Сбросить прогресс</button>
+      <button id="demo">Пример</button>
+      <button id="clear">Очистить</button>
+    </div>
+  </aside>
+</main>
+<footer>Следующее повторение зависит от вашей оценки. Колода и прогресс хранятся в этом браузере.</footer>
+<dialog id="editor">
+  <form>
+    <div class="line"><h2 id="caption"></h2><button type="button" id="close" aria-label="Закрыть">×</button></div>
+    <label>Тема<input id="topic" list="topics" maxlength="50" required></label>
+    <datalist id="topics"></datalist>
+    <label>Вопрос<textarea id="q" rows="3" maxlength="360" required></textarea></label>
+    <label>Ответ<textarea id="a" rows="4" maxlength="1600" required></textarea></label>
+    <p id="problem" role="alert"></p>
+    <div class="line"><button class="primary">Сохранить</button><button id="remove" type="button">Удалить</button></div>
+  </form>
+</dialog>
+</body>
+</html>
